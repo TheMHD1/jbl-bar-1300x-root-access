@@ -2,3 +2,6 @@ __pycache__/
 *.pyc
 .DS_Store
 *.partial
+
+# Keep the documented sample run even if a global ignore rule covers *.log.
+!example-run.log

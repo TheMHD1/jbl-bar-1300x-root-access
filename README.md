@@ -14,6 +14,8 @@ A self-contained, cross-platform root-access toolkit for the **JBL Bar 1300X**
 - Pure-Python DES-ECB/PKCS7 implementation (see `THIRD_PARTY_NOTICES.md`).
 - Automatic speaker discovery via mDNS (`_airplay._tcp` / `_raop._tcp`), with
   optional local IPv4 `/24` scan fallback.
+- Re-arms the AP2 reboot timer after `setSysSetting`, and follows the speaker
+  to a new DHCP address after reboot using mDNS and serial/MAC matching.
 - Restores the original license/timezone state and verifies the device UUID.
 - Optional reboot-persistent, token-gated root listener with verification.
 - Includes full firmware research notes and a reproduction guide.
@@ -42,6 +44,8 @@ A self-contained, cross-platform root-access toolkit for the **JBL Bar 1300X**
 - **Port 80:** Must be free on Windows/macOS. On Linux as root, the tool
   automatically sets up a temporary source-specific `iptables` redirect if
   port 80 is already in use.
+- **DHCP:** A DHCP reservation is convenient but not required; the tool
+  rediscovers the speaker if its IPv4 address changes across the reboot.
 
 ## Quick start
 
